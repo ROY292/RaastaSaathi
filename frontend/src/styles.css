@@ -1,0 +1,404 @@
+:root {
+  color: #17352e;
+  background: #edf7f3;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page-shell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgb(23 53 46 / 12%);
+  max-width: 42rem;
+  padding: 2.5rem;
+}
+
+.mode-switcher { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+.mode-button { background: #e2eeea; color: #17352e; flex: 1; }
+.mode-button.is-active { background: #0f766e; color: #fff; }
+
+.eyebrow {
+  color: #0f766e;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin: 0.5rem 0;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.location-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+label {
+  display: grid;
+  font-weight: 650;
+  gap: 0.45rem;
+}
+
+input,
+textarea,
+select {
+  background: #fff;
+  border: 1px solid #9cbcb3;
+  border-radius: 0.5rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  padding: 0.75rem;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 18%);
+  outline: none;
+}
+
+.coordinate-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.optional {
+  color: #5c6f69;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.voice-recorder {
+  border: 1px solid #b9d1c9;
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem;
+}
+
+.voice-recorder legend {
+  font-weight: 700;
+  padding: 0 0.25rem;
+}
+
+.voice-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.microphone-button,
+.secondary-button {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+.microphone-button.is-listening {
+  animation: microphone-pulse 1.2s ease-in-out infinite;
+  background: #b42318;
+}
+
+.secondary-button {
+  background: #e2eeea;
+  color: #17352e;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #cfe0da;
+}
+
+.voice-status,
+.manual-note {
+  color: #3e5951;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.voice-status-listening {
+  color: #9c2525;
+  font-weight: 700;
+}
+
+.voice-status-error {
+  color: #a12727;
+}
+
+@keyframes microphone-pulse {
+  50% {
+    box-shadow: 0 0 0 0.35rem rgb(180 35 24 / 18%);
+  }
+}
+
+button {
+  background: #0f766e;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.9rem 1rem;
+}
+
+button:hover:not(:disabled) {
+  background: #115e59;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.message {
+  border-radius: 0.5rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+}
+
+.error {
+  background: #fff0f0;
+  color: #a12727;
+}
+
+.success {
+  background: #e7f7ed;
+  color: #175a33;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.loading,
+.empty-state {
+  background: #f2f8f5;
+  color: #3e5951;
+}
+
+.building-empty-state,
+.map-empty-state {
+  background: #fff8e6;
+  color: #765400;
+}
+
+.map-empty-state {
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.saved-locations {
+  border-top: 1px solid #cfe0da;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.section-heading h2,
+.section-heading .eyebrow {
+  margin: 0;
+}
+
+.location-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.location-card {
+  background: #f7fbf9;
+  border: 1px solid #cfe0da;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.location-card h3,
+.location-card p {
+  margin: 0;
+}
+
+.location-card p {
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+.location-notes,
+.location-date {
+  color: #315d50;
+}
+
+.location-id-row {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.location-id-row code {
+  font-size: 0.8rem;
+  max-width: 17rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-button {
+  background: transparent;
+  border: 1px solid #9cbcb3;
+  color: #17352e;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.6rem;
+  white-space: nowrap;
+}
+
+.copy-button:hover:not(:disabled) {
+  background: #e2eeea;
+}
+
+.create-delivery-button { margin-top: 1rem; }
+.delivery-code-panel, .delivery-card { background: #f7fbf9; border: 1px solid #cfe0da; border-radius: 0.75rem; display: grid; gap: 0.85rem; margin-top: 1.5rem; padding: 1rem; }
+.delivery-code-panel h2, .delivery-card h2, .delivery-code-panel p, .delivery-card p { margin: 0; }
+.delivery-code-row { align-items: center; display: flex; gap: 0.75rem; }
+.delivery-code-row code { color: #0f766e; font-size: 1.4rem; font-weight: 800; letter-spacing: 0.12em; }
+.delivery-status, .coordinate-summary { color: #315d50; font-size: 0.95rem; }
+.delivery-mode { display: grid; gap: 1rem; }
+.delivery-mode > p, .delivery-mode > h1 { margin: 0; }
+.landmark-manager { border-top: 1px solid #cfe0da; display: grid; gap: 1rem; margin-top: 1rem; padding-top: 1rem; }
+.landmark-manager h4, .landmarks h4, .landmark-form h4 { margin: 0; }
+.landmark-list { display: grid; gap: 0.75rem; list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.landmark-card { align-items: start; background: #fff; border: 1px solid #dcebe6; border-radius: 0.5rem; display: grid; gap: 0.75rem; grid-template-columns: minmax(5rem, 7rem) 1fr; padding: 0.75rem; }
+.landmark-card img, .landmark-preview { border-radius: 0.4rem; height: 5rem; object-fit: cover; width: 100%; }
+.landmark-no-photo { align-items: center; background: #edf7f3; border-radius: 0.4rem; color: #3e5951; display: flex; font-size: 0.8rem; height: 5rem; justify-content: center; text-align: center; }
+.landmark-card h5, .landmark-card p { margin: 0; }
+.landmark-card p { font-size: 0.9rem; margin-top: 0.3rem; }
+.landmark-form { display: grid; gap: 0.75rem; }
+.landmark-empty { color: #3e5951; font-size: 0.9rem; }
+.draft-landmarks { border: 1px solid #b9d1c9; border-radius: 0.75rem; display: grid; gap: 0.75rem; padding: 1rem; }
+.draft-landmarks h2, .draft-landmarks p { margin: 0; }
+.draft-landmark-list { display: grid; gap: 0.65rem; list-style: none; margin: 0; padding: 0; }
+.draft-landmark-list li { align-items: center; background: #f7fbf9; border: 1px solid #dcebe6; border-radius: 0.5rem; display: flex; gap: 0.75rem; justify-content: space-between; padding: 0.65rem; }
+.draft-landmark-list li > div { align-items: center; display: grid; gap: 0.25rem; grid-template-columns: 3.5rem 1fr; }
+.draft-landmark-list img, .draft-landmark-list .landmark-no-photo { grid-row: span 2; height: 3.5rem; width: 3.5rem; }
+.draft-landmark-list span { font-size: 0.85rem; }
+
+.gps-panel,
+.map-section {
+  border: 1px solid #b9d1c9;
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.gps-panel h2,
+.map-section h2,
+.gps-panel p,
+.map-section p {
+  margin: 0;
+}
+
+.gps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gps-details {
+  background: #f2f8f5;
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+}
+
+.gps-details dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.gps-details dl div {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.gps-details dd,
+.gps-details dt {
+  margin: 0;
+}
+
+.gps-details dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.location-map {
+  border-radius: 0.5rem;
+  height: clamp(18rem, 55vw, 28rem);
+  overflow: hidden;
+  width: 100%;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 32rem) {
+  .welcome-card,
+  .dashboard-card {
+    padding: 1.5rem;
+  }
+
+  .coordinate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landmark-card { grid-template-columns: 1fr; }
+  .landmark-card img { height: 11rem; }
+
+  .gps-details dl div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gps-details dd {
+    text-align: left;
+  }
+}

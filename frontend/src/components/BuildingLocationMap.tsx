@@ -22,6 +22,7 @@ export function BuildingLocationMap({ currentPosition, buildingPosition, onBuild
   const currentMarkerRef = useRef<L.CircleMarker | null>(null);
   const accuracyCircleRef = useRef<L.Circle | null>(null);
   const onPositionChangeRef = useRef(onBuildingPositionChange);
+  const fittedToPartnerRef = useRef(false);
 
   useEffect(() => { onPositionChangeRef.current = onBuildingPositionChange; }, [onBuildingPositionChange]);
 
@@ -74,8 +75,13 @@ export function BuildingLocationMap({ currentPosition, buildingPosition, onBuild
         .addTo(map);
       accuracyCircleRef.current = L.circle(point, { radius: currentPosition.accuracy, color: "#2563eb", fillColor: "#60a5fa", fillOpacity: 0.15 }).addTo(map);
       if (!buildingPosition) map.setView(point, 16);
+      else if (readOnly && !fittedToPartnerRef.current) {
+        // Show the partner and the destination together the first time a position arrives.
+        fittedToPartnerRef.current = true;
+        map.fitBounds(L.latLngBounds([point, [buildingPosition.latitude, buildingPosition.longitude]]), { padding: [32, 32], maxZoom: 17 });
+      }
     }
-  }, [buildingPosition, currentPosition]);
+  }, [buildingPosition, currentPosition, readOnly]);
 
   return (
     <section className="map-section" aria-labelledby="building-map-title">

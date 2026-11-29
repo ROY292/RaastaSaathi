@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.landmark_storage import image_path, save_image, validate_image
-from app.models import Landmark, Location
+from app.models import Checkpoint, Landmark, Location
 from app.schemas import LandmarkResponse
 
 router = APIRouter(prefix="/api", tags=["landmarks"])
@@ -73,9 +73,15 @@ async def create_landmark(
 
 @router.get("/landmark-images/{storage_key}")
 def get_landmark_image(storage_key: str, database: Session = Depends(get_db)) -> FileResponse:
-    """Serve an image only when its generated storage key exists in landmark metadata."""
-    landmark = database.scalar(select(Landmark).where(Landmark.storage_key == storage_key))
+    """Serve an image only when its generated storage key exists in landmark or checkpoint metadata."""
+    content_type = database.scalar(select(Landmark.content_type).where(Landmark.storage_key == storage_key))
+    if content_type is None:
+        content_type = database.scalar(select(Checkpoint.photo_content_type).where(Checkpoint.photo_path == storage_key))
+    if content_type is None:
+        content_type = database.scalar(select(Location.building_photo_content_type).where(Location.building_photo_path == storage_key))
+    if content_type is None:
+        content_type = database.scalar(select(Location.entrance_photo_content_type).where(Location.entrance_photo_path == storage_key))
     path = image_path(storage_key)
-    if landmark is None or not path.is_file():
+    if content_type is None or not path.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Landmark image not found.")
-    return FileResponse(path, media_type=landmark.content_type)
+    return FileResponse(path, media_type=content_type)

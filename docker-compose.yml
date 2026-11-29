@@ -5,7 +5,7 @@ services:
     environment:
       DATABASE_URL: sqlite:////data/raastasaathi.db
       LANDMARK_STORAGE_DIR: /data/landmark-images
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://localhost}
     ports:
       - "8000:8000"
     volumes:
@@ -26,6 +26,7 @@ services:
       context: ./frontend
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api}
+        VITE_ROUTING_BASE_URL: ${VITE_ROUTING_BASE_URL:-https://router.project-osrm.org}
     ports:
       - "5173:80"
     depends_on:

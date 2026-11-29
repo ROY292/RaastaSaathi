@@ -34,7 +34,24 @@ def create_tables() -> None:
         raise RuntimeError("Database engine has not been configured.")
     Base.metadata.create_all(bind=engine)
     _migrate_location_entrance_columns()
+    _migrate_location_photo_columns()
     _migrate_landmark_photo_columns()
+
+
+def _migrate_location_photo_columns() -> None:
+    """Add optional location photo metadata to existing SQLite databases."""
+    if engine is None or engine.dialect.name != "sqlite":
+        return
+    existing_columns = {column["name"] for column in inspect(engine).get_columns("locations")}
+    with engine.begin() as connection:
+        for column, column_type in (
+            ("building_photo_path", "VARCHAR(100)"),
+            ("building_photo_content_type", "VARCHAR(30)"),
+            ("entrance_photo_path", "VARCHAR(100)"),
+            ("entrance_photo_content_type", "VARCHAR(30)"),
+        ):
+            if column not in existing_columns:
+                connection.execute(text(f"ALTER TABLE locations ADD COLUMN {column} {column_type}"))
 
 
 def _migrate_location_entrance_columns() -> None:

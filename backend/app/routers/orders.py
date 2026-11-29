@@ -21,7 +21,11 @@ def generate_code() -> str:
 
 
 def find_order(database: Session, code: str) -> DeliveryOrder:
-    order = database.scalar(select(DeliveryOrder).options(joinedload(DeliveryOrder.location)).where(DeliveryOrder.code == code.upper()))
+    order = database.scalar(
+        select(DeliveryOrder)
+        .options(joinedload(DeliveryOrder.location).selectinload(Location.checkpoints))
+        .where(DeliveryOrder.code == code.upper())
+    )
     if order is None:
         raise HTTPException(status_code=404, detail="Delivery code not found.")
     return order

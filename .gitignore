@@ -1,16 +1,46 @@
 # JavaScript dependencies and build output
-frontend/node_modules/
-frontend/dist/
+node_modules/
+dist/
 
 # Python environments and cache files
-backend/.venv/
-backend/__pycache__/
-backend/app/__pycache__/
+.venv/
+__pycache__/
+.pytest_cache/
 *.py[cod]
 
-# Local configuration and runtime data (when added in later milestones)
+# Local configuration, credentials, and runtime data
 .env
-data/*.db
+.env.*
+!.env.example
+local.properties
+google-services.json
+keystore.properties
+signing.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.pk8
+*.pem
+*.key
+*.apk
+*.aab
+*.db
+*.db-*
+*.db.*
+*.db3
+*.db3-*
+*.db3.*
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+/data/
+landmark-images/
 
 # Editor and operating-system files
 .vscode/

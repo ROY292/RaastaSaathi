@@ -8,6 +8,8 @@ RUN npm ci
 COPY . .
 ARG VITE_API_BASE_URL=http://localhost:8000/api
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ARG VITE_ROUTING_BASE_URL=https://router.project-osrm.org
+ENV VITE_ROUTING_BASE_URL=$VITE_ROUTING_BASE_URL
 RUN npm run build
 
 FROM nginx:1.27-alpine

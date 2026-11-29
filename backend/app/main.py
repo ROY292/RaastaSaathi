@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import create_tables
 from app.routers.locations import router as locations_router
 from app.routers.landmarks import router as landmarks_router
+from app.routers.checkpoints import router as checkpoints_router
 from app.routers.orders import router as orders_router
 
 
@@ -31,12 +32,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PATCH"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
 
 app.include_router(locations_router)
 app.include_router(landmarks_router)
+app.include_router(checkpoints_router)
 app.include_router(orders_router)
 
 

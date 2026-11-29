@@ -8,6 +8,7 @@ import {
 type VoiceRecorderProps = {
   value: string;
   onChange: (value: string) => void;
+  required?: boolean;
 };
 
 export type VoiceRecorderHandle = {
@@ -31,7 +32,7 @@ const statusText: Record<RecognitionState, string> = {
 };
 
 export const VoiceRecorder = forwardRef<VoiceRecorderHandle, VoiceRecorderProps>(function VoiceRecorder(
-  { value, onChange },
+  { value, onChange, required = true },
   ref,
 ) {
   const [language, setLanguage] = useState("en-IN");
@@ -81,7 +82,7 @@ export const VoiceRecorder = forwardRef<VoiceRecorderHandle, VoiceRecorderProps>
 
   return (
     <fieldset className="voice-recorder">
-      <legend>Landmark description</legend>
+      <legend>Landmark description{!required && " (optional)"}</legend>
 
       <label>
         Recognition language
@@ -133,7 +134,7 @@ export const VoiceRecorder = forwardRef<VoiceRecorderHandle, VoiceRecorderProps>
           maxLength={1000}
           placeholder="e.g. Opposite Sharma Medical, behind the temple"
           rows={4}
-          required
+          required={required}
           aria-describedby="voice-manual-note"
         />
       </label>
